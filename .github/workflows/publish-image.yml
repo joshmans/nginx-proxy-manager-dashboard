@@ -52,6 +52,13 @@ jobs:
             -w /app/backend nginxproxymanager/nginx-full:certbot-node \
             sh -c "yarn install && yarn validate-schema && yarn test"
 
+      # The backend reports package.json's version (and splits it on "-"), and the footer links to the
+      # matching upstream release, so stamp the real version in. It ships as 2.0.0 in the repo.
+      - name: Stamp the version
+        run: |
+          sed -i '0,/"version": "2.0.0"/s//"version": "${{ steps.v.outputs.version }}"/' backend/package.json
+          grep -m1 '"version"' backend/package.json
+
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
 
