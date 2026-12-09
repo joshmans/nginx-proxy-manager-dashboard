@@ -1,0 +1,60 @@
+# Fork only: keeps main in step with upstream's develop branch.
+# Merges when it is clean, opens an issue when it is not. Never rewrites history.
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Merge upstream/develop
+        id: merge
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git remote add upstream https://github.com/NginxProxyManager/nginx-proxy-manager.git
+          git fetch -q upstream develop
+          if git merge-base --is-ancestor upstream/develop HEAD; then
+            echo "result=uptodate" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          if git merge --no-edit -m "Merge upstream/develop" upstream/develop; then
+            echo "result=merged" >> "$GITHUB_OUTPUT"
+          else
+            git merge --abort
+            echo "result=conflict" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Same checks as the publish workflow, so a broken merge is never pushed
+      - name: Test the backend
+        if: steps.merge.outputs.result == 'merged'
+        run: |
+          docker run --rm \
+            -v "$(pwd)/backend:/app/backend" \
+            -w /app/backend nginxproxymanager/nginx-full:certbot-node \
+            sh -c "yarn install && yarn validate-schema && yarn test"
+
+      - name: Push the merge
+        if: steps.merge.outputs.result == 'merged'
+        run: git push origin main
+
+      - name: Report a conflict
+        if: steps.merge.outputs.result == 'conflict'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Upstream sync needs a manual merge" \
+            --body "Merging upstream/develop into main conflicts. Merge it by hand: \`git fetch upstream && git merge upstream/develop\`. This issue was opened by the Sync upstream workflow ($(date -u +%F))." \
+            || true

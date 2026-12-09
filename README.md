@@ -1,9 +1,9 @@
-> **Fork with Traffic Statistics.** This fork adds an optional traffic statistics dashboard. See [FORK.md](FORK.md) for how to install it (`ghcr.io/joshmans/nginx-proxy-manager-stats`).
+> **NPM Dashboard** is [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager) plus an optional built-in traffic dashboard (request, status, bandwidth, country and per-host statistics, optional InfluxDB export), kept in step with upstream. Not affiliated with the Nginx Proxy Manager project. See [FORK.md](FORK.md) to install it (`ghcr.io/joshmans/nginx-proxy-manager-dashboard`). If you want upstream's small footprint, see the GoAccess sidecar proposed in [#6120](https://github.com/NginxProxyManager/nginx-proxy-manager/pull/6120).
 
 <p align="center">
 	<img src="https://nginxproxymanager.com/github.png">
 	<br><br>
-	<img src="https://img.shields.io/badge/version-2.17.0-green.svg?style=for-the-badge">
+	<img src="https://img.shields.io/badge/version-2.17.1-green.svg?style=for-the-badge">
 </p>
 
 This project comes as a pre-built Docker image that enables you to easily forward to your websites
@@ -54,7 +54,7 @@ I won't go into too much detail here, but here are the basics for someone new to
 ```yml
 services:
   app:
-    image: 'ghcr.io/joshmans/nginx-proxy-manager-stats:latest'
+    image: 'ghcr.io/joshmans/nginx-proxy-manager-dashboard:latest'
     restart: unless-stopped
     ports:
       - '80:80'

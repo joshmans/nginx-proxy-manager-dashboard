@@ -4,11 +4,11 @@ name: Publish image
 
 on:
   push:
-    tags: ["v*-stats*"]
+    tags: ["v*-dashboard*", "v*-stats*"]
   workflow_dispatch:
     inputs:
       version:
-        description: "Image version tag, for example 2.16.0-stats.2"
+        description: "Image version tag, for example 2.17.1-dashboard.1"
         required: true
 
 permissions:
@@ -16,7 +16,9 @@ permissions:
   packages: write
 
 env:
-  IMAGE: ghcr.io/joshmans/nginx-proxy-manager-stats
+  IMAGE: ghcr.io/joshmans/nginx-proxy-manager-dashboard
+  # old name, still published during the move
+  LEGACY_IMAGE: ghcr.io/joshmans/nginx-proxy-manager-stats
 
 jobs:
   publish:
@@ -69,9 +71,11 @@ jobs:
           tags: |
             ${{ env.IMAGE }}:latest
             ${{ env.IMAGE }}:${{ steps.v.outputs.version }}
+            ${{ env.LEGACY_IMAGE }}:latest
+            ${{ env.LEGACY_IMAGE }}:${{ steps.v.outputs.version }}
           labels: |
-            org.opencontainers.image.source=https://github.com/joshmans/nginx-proxy-manager-stats
-            org.opencontainers.image.description=Nginx Proxy Manager with optional traffic statistics
+            org.opencontainers.image.source=https://github.com/joshmans/nginx-proxy-manager-dashboard
+            org.opencontainers.image.description=Nginx Proxy Manager with an optional built-in traffic dashboard (not affiliated with the Nginx Proxy Manager project)
             org.opencontainers.image.licenses=MIT
           build-args: |
             BUILD_VERSION=${{ steps.v.outputs.version }}

@@ -1,4 +1,4 @@
-# Nginx Proxy Manager with Traffic Statistics
+# NPM Dashboard
 
 This fork is [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager) plus an
 optional **Traffic Statistics** feature: request, status-code, bandwidth, client IP/path/country and
@@ -6,14 +6,27 @@ per-host statistics on the dashboard, built from the access logs NPM already wri
 It is off by default, so with the switch off the image behaves like upstream.
 
 Features and settings are described in [docs/src/traffic-stats/index.md](docs/src/traffic-stats/index.md).
-The same change is proposed upstream; if it is merged there, switch back to the official image.
+
+This project is not affiliated with the Nginx Proxy Manager project.
+
+## Is this the right one for you?
+
+- **You want upstream's small footprint** and just a per-host report: use the official image and follow
+  the GoAccess sidecar proposal, [#6120](https://github.com/NginxProxyManager/nginx-proxy-manager/pull/6120).
+  It keeps the dashboard in a separate container, which is the approach the NPM maintainer asked for.
+- **You want the dashboard built into NPM**, with local history, GeoIP countries, stream hosts and an
+  optional InfluxDB feed: use this. It is off by default, but its code ships in the image either way
+  (about 4,500 lines, one extra dependency and three small database tables).
+
+I proposed this as a built-in feature upstream (#5974) and closed it in favour of the sidecar approach.
+This fork carries on for people who want the built-in version.
 
 ## Install
 
 The image is published to the GitHub Container Registry for `linux/amd64` and `linux/arm64`:
 
 ```
-ghcr.io/joshmans/nginx-proxy-manager-stats:latest
+ghcr.io/joshmans/nginx-proxy-manager-dashboard:latest
 ```
 
 Use it exactly as you would use `jc21/nginx-proxy-manager`, with the same ports, volumes and environment.
@@ -23,7 +36,7 @@ Use it exactly as you would use `jc21/nginx-proxy-manager`, with the same ports,
 ```yml
 services:
   app:
-    image: 'ghcr.io/joshmans/nginx-proxy-manager-stats:latest'
+    image: 'ghcr.io/joshmans/nginx-proxy-manager-dashboard:latest'
     restart: unless-stopped
     ports:
       - '80:80'
@@ -36,7 +49,7 @@ services:
 
 ### Unraid
 
-Edit the NPM container and set **Repository** to `ghcr.io/joshmans/nginx-proxy-manager-stats:latest`.
+Edit the NPM container and set **Repository** to `ghcr.io/joshmans/nginx-proxy-manager-dashboard:latest`.
 Keep the existing paths and ports. Updating from the Docker tab then pulls this fork.
 
 ### Switching from the official image
@@ -55,12 +68,22 @@ optional InfluxDB target are in the same tab.
 
 ## Updating
 
-`latest` follows the newest release of this fork. Releases are tagged `v<upstream version>-stats.<n>`.
-The fork tracks upstream's `develop` branch and is rebased or merged when upstream changes.
+`latest` follows the newest release of this fork. Releases are tagged `v<upstream version>-dashboard.<n>`,
+for example `v2.17.1-dashboard.1`.
+
+**Staying in step with upstream:** a weekly workflow merges upstream's `develop` into `main` when it
+merges cleanly and the tests pass, and opens an issue when it doesn't. I rebase or merge by hand when
+that happens, and I release a new image after each upstream release. Nothing here is rewritten under you:
+`main` only moves forward.
+
+### Moving from the old image name
+
+The image was called `nginx-proxy-manager-stats`. It is still published under that name, with the same
+tags, during the move, but please switch to `nginx-proxy-manager-dashboard`.
 
 ## Building it yourself
 
 ```
 cd frontend && yarn install && yarn locale-compile && yarn build && cd ..
-docker build -f docker/Dockerfile -t npm-stats .
+docker build -f docker/Dockerfile -t npm-dashboard .
 ```
