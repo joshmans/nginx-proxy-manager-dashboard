@@ -437,8 +437,14 @@
 	"expires.on": {
 		"defaultMessage": "Hết hạn: {date}"
 	},
+	"footer.built-in-dashboard": {
+		"defaultMessage": "Bảng điều khiển tích hợp"
+	},
 	"footer.github-fork": {
 		"defaultMessage": "Fork dự án này trên Github"
+	},
+	"footer.original-project": {
+		"defaultMessage": "Dự án gốc"
 	},
 	"form.unsaved-changes": {
 		"defaultMessage": "Bạn có các thay đổi chưa được lưu. Bạn có chắc chắn muốn hủy bỏ chúng không?"

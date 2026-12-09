@@ -140,6 +140,9 @@
 	"action.renew": {
 		"defaultMessage": "Renovar"
 	},
+	"action.stats": {
+		"defaultMessage": "Estatísticas"
+	},
 	"action.view-details": {
 		"defaultMessage": "Ver Detalhes"
 	},
@@ -434,8 +437,14 @@
 	"expires.on": {
 		"defaultMessage": "Expira em: {date}"
 	},
+	"footer.built-in-dashboard": {
+		"defaultMessage": "Painel integrado"
+	},
 	"footer.github-fork": {
 		"defaultMessage": "Faça um fork no GitHub"
+	},
+	"footer.original-project": {
+		"defaultMessage": "Projeto original"
 	},
 	"form.unsaved-changes": {
 		"defaultMessage": "Há alterações não salvas. Tem certeza de que deseja descartá-las?"
@@ -758,6 +767,45 @@
 	"settings.default-site.redirect": {
 		"defaultMessage": "Redirecionar"
 	},
+	"settings.traffic-stats": {
+		"defaultMessage": "Estatísticas de tráfego"
+	},
+	"settings.traffic-stats.enable": {
+		"defaultMessage": "Coletar estatísticas de tráfego"
+	},
+	"settings.traffic-stats.enable.hint": {
+		"defaultMessage": "Lê os logs de acesso dos hosts e mostra estatísticas de requisições no painel. Os logs existentes são importados quando isto é ativado."
+	},
+	"settings.traffic-stats.geoip": {
+		"defaultMessage": "Registrar países dos clientes"
+	},
+	"settings.traffic-stats.geoip.hint": {
+		"defaultMessage": "Usa um banco de dados local de IP para país. Se você colocar seu próprio arquivo .mmdb em /data/geoip, ele será usado; caso contrário, o banco gratuito DB-IP Lite é baixado e atualizado mensalmente. Vale apenas para o tráfego lido a partir de agora."
+	},
+	"settings.traffic-stats.influx": {
+		"defaultMessage": "InfluxDB (opcional)"
+	},
+	"settings.traffic-stats.influx.hint": {
+		"defaultMessage": "Preencha os quatro campos para guardar as estatísticas em um bucket do InfluxDB 2.x, para uso com o Grafana, em vez do banco de dados do próprio NPM. Trocar o armazenamento reimporta os logs existentes. A retenção passa a ser controlada pelo bucket do InfluxDB, e os principais IPs e caminhos dos clientes não são exportados."
+	},
+	"settings.traffic-stats.range": {
+		"defaultMessage": "Intervalo padrão do painel (horas)"
+	},
+	"settings.traffic-stats.retention": {
+		"defaultMessage": "Manter o histórico por (dias)"
+	},
+	"settings.traffic-stats.status-codes": {
+		"defaultMessage": "Registrar códigos de status exatos"
+	},
+	"settings.traffic-stats.status-codes.hint": {
+		"defaultMessage": "Também conta cada código de status exato (200, 404, 502 e assim por diante) por hora, para um detalhamento por código no painel. Vale apenas para o tráfego lido a partir de agora."
+	},
+	"settings.traffic-stats.using-influx": {
+		"defaultMessage": "As estatísticas serão gravadas no InfluxDB."
+	},
+	"settings.traffic-stats.using-local": {
+		"defaultMessage": "As estatísticas ficam no banco de dados do próprio NPM."
+	},
 	"setup.preamble": {
 		"defaultMessage": "Para começar, crie sua conta de administrador."
 	},
@@ -796,6 +844,87 @@
 	},
 	"test": {
 		"defaultMessage": "Testar"
+	},
+	"traffic.bandwidth": {
+		"defaultMessage": "Largura de banda"
+	},
+	"traffic.by-status": {
+		"defaultMessage": "Por código de status"
+	},
+	"traffic.by-status.hint": {
+		"defaultMessage": "Os códigos de status exatos mais frequentes, em resolução horária."
+	},
+	"traffic.class-over-time": {
+		"defaultMessage": "Por classe ao longo do tempo"
+	},
+	"traffic.class.2xx": {
+		"defaultMessage": "Sucesso"
+	},
+	"traffic.class.3xx": {
+		"defaultMessage": "Redirecionado"
+	},
+	"traffic.class.4xx": {
+		"defaultMessage": "Erro do cliente"
+	},
+	"traffic.class.5xx": {
+		"defaultMessage": "Erro do servidor"
+	},
+	"traffic.client-errors": {
+		"defaultMessage": "Erros do cliente (4xx)"
+	},
+	"traffic.disabled": {
+		"defaultMessage": "As estatísticas de tráfego estão desativadas. Um administrador pode ativá-las em Configurações."
+	},
+	"traffic.geoip-off": {
+		"defaultMessage": "Os países dos clientes não estão sendo registrados. Um administrador pode ativar isso em Configurações > Estatísticas de tráfego."
+	},
+	"traffic.host": {
+		"defaultMessage": "Host"
+	},
+	"traffic.hosts": {
+		"defaultMessage": "Hosts"
+	},
+	"traffic.local": {
+		"defaultMessage": "Rede local"
+	},
+	"traffic.no-data": {
+		"defaultMessage": "Sem dados"
+	},
+	"traffic.requests": {
+		"defaultMessage": "Requisições"
+	},
+	"traffic.requests-per": {
+		"defaultMessage": "Requisições por {step}"
+	},
+	"traffic.server-errors": {
+		"defaultMessage": "Erros do servidor (5xx)"
+	},
+	"traffic.status-codes": {
+		"defaultMessage": "Códigos de status"
+	},
+	"traffic.status-codes.hint": {
+		"defaultMessage": "Como as respostas se dividem e como cada classe evolui ao longo do tempo."
+	},
+	"traffic.subtitle": {
+		"defaultMessage": "Requisições, códigos de status e largura de banda dos logs de acesso dos hosts."
+	},
+	"traffic.title": {
+		"defaultMessage": "Tráfego"
+	},
+	"traffic.top-countries": {
+		"defaultMessage": "Principais países"
+	},
+	"traffic.top-ips": {
+		"defaultMessage": "Principais IPs de clientes"
+	},
+	"traffic.top-paths": {
+		"defaultMessage": "Principais caminhos"
+	},
+	"traffic.unknown": {
+		"defaultMessage": "Desconhecido"
+	},
+	"traffic.vs-previous": {
+		"defaultMessage": "vs período anterior"
 	},
 	"update-available": {
 		"defaultMessage": "Atualização Disponível: {latestVersion}"

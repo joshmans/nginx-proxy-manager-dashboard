@@ -21,7 +21,7 @@ export function SiteFooter() {
 						<ul className="list-inline list-inline-dots mb-0">
 							<li className="list-inline-item">
 								<a
-									href="https://github.com/NginxProxyManager/nginx-proxy-manager"
+									href="https://github.com/joshmans/nginx-proxy-manager-dashboard"
 									target="_blank"
 									className="link-secondary"
 									rel="noopener"
@@ -37,6 +37,28 @@ export function SiteFooter() {
 								© 2026{" "}
 								<a href="https://jc21.com" rel="noreferrer" target="_blank" className="link-secondary">
 									jc21.com
+								</a>
+							</li>
+							<li className="list-inline-item">
+								<T id="footer.original-project" />:{" "}
+								<a
+									href="https://github.com/NginxProxyManager/nginx-proxy-manager"
+									rel="noreferrer"
+									target="_blank"
+									className="link-secondary"
+								>
+									jc21
+								</a>
+							</li>
+							<li className="list-inline-item">
+								<T id="footer.built-in-dashboard" />:{" "}
+								<a
+									href="https://github.com/joshmans/nginx-proxy-manager-dashboard"
+									rel="noreferrer"
+									target="_blank"
+									className="link-secondary"
+								>
+									joshmans
 								</a>
 							</li>
 							<li className="list-inline-item">

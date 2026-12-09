@@ -437,8 +437,14 @@
 	"expires.on": {
 		"defaultMessage": "Aegub: {date}"
 	},
+	"footer.built-in-dashboard": {
+		"defaultMessage": "Sisseehitatud töölaud"
+	},
 	"footer.github-fork": {
 		"defaultMessage": "Tee GitHubis fork"
+	},
+	"footer.original-project": {
+		"defaultMessage": "Algne projekt"
 	},
 	"form.unsaved-changes": {
 		"defaultMessage": "Sul on salvestamata muudatusi. Kas oled kindel, et soovid need tühistada?"
