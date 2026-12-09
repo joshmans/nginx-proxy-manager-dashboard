@@ -68,8 +68,8 @@ optional InfluxDB target are in the same tab.
 
 ## Updating
 
-`latest` follows the newest release of this fork. Releases are tagged `v<upstream version>-dashboard.<n>`,
-for example `v2.17.1-dashboard.1`.
+`latest` follows the newest release of this fork. Releases are tagged `<upstream version>-dash-<build date>`,
+for example `2.17.1-dash-20261209`: the NPM version it is built on, then the day it was built.
 
 **Staying in step with upstream:** a weekly workflow merges upstream's `develop` into `main` when it
 merges cleanly and the tests pass, and opens an issue when it doesn't. I rebase or merge by hand when
