@@ -1,4 +1,16 @@
-> **NPM Dashboard** is [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager) plus an optional built-in traffic dashboard (request, status, bandwidth, country and per-host statistics, optional InfluxDB export), kept in step with upstream. Not affiliated with the Nginx Proxy Manager project. See [FORK.md](FORK.md) to install it (`ghcr.io/joshmans/nginx-proxy-manager-dashboard`). If you want upstream's small footprint, see the GoAccess sidecar proposed in [#6120](https://github.com/NginxProxyManager/nginx-proxy-manager/pull/6120).
+# NPM Dashboard
+
+> **This is [joshmans](https://github.com/joshmans)' fork of [Nginx Proxy Manager](https://github.com/NginxProxyManager/nginx-proxy-manager).** Nginx Proxy Manager was created by [jc21](https://github.com/jc21) and is built by its [contributors](https://github.com/NginxProxyManager/nginx-proxy-manager/graphs/contributors). I did not create it, and this fork is not affiliated with or endorsed by that project.
+
+## What this fork adds
+
+An optional built-in traffic dashboard: request, status, bandwidth, country and per-host statistics, with optional InfluxDB export. Otherwise it is kept in step with upstream. See [FORK.md](FORK.md) to install it (`ghcr.io/joshmans/nginx-proxy-manager-dashboard`).
+
+If you want upstream's small footprint, see the GoAccess sidecar proposed in [#6120](https://github.com/NginxProxyManager/nginx-proxy-manager/pull/6120).
+
+---
+
+**Everything below comes from the upstream README.** Where it says "I" or "this project", it is the upstream author speaking about Nginx Proxy Manager, not me. I changed only the image name in Quick Setup, and the Contributing and Getting Support sections.
 
 <p align="center">
 	<img src="https://nginxproxymanager.com/github.png">
@@ -83,14 +95,7 @@ Sometimes this can take a little bit because of the entropy of keys.
 
 ## Contributing
 
-All are welcome to create pull requests for this project, against the `develop` branch. Official releases are created from the `master` branch.
-
-CI is used in this project. All PR's must pass before being considered. After passing,
-docker builds for PR's are available on dockerhub for manual verifications.
-
-Documentation within the `develop` branch is available for preview at
-[https://develop.nginxproxymanager.com](https://develop.nginxproxymanager.com)
-
+Changes to the traffic dashboard belong in [this fork](https://github.com/joshmans/nginx-proxy-manager-dashboard/pulls). Anything about Nginx Proxy Manager itself belongs [upstream](https://github.com/NginxProxyManager/nginx-proxy-manager), where pull requests go against the `v2` branch.
 
 ### Contributors
 
@@ -99,6 +104,9 @@ Special thanks to [all of our contributors](https://github.com/NginxProxyManager
 
 ## Getting Support
 
-1. [Found a bug?](https://github.com/NginxProxyManager/nginx-proxy-manager/issues)
-2. [Discussions](https://github.com/NginxProxyManager/nginx-proxy-manager/discussions)
-3. [Reddit](https://reddit.com/r/nginxproxymanager)
+This fork is maintained separately, so please don't report its problems to upstream before checking that they happen there too.
+
+1. Problems with this fork or its dashboard: [open an issue here](https://github.com/joshmans/nginx-proxy-manager-dashboard/issues)
+2. Problems that also happen with the official image: [upstream issues](https://github.com/NginxProxyManager/nginx-proxy-manager/issues)
+3. [Upstream discussions](https://github.com/NginxProxyManager/nginx-proxy-manager/discussions)
+4. [Upstream Reddit](https://reddit.com/r/nginxproxymanager)
