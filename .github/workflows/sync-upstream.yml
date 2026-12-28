@@ -1,4 +1,4 @@
-# Fork only: keeps main in step with upstream's develop branch.
+# Fork only: keeps main in step with upstream's v2 branch.
 # Merges when it is clean, opens an issue when it is not. Never rewrites history.
 name: Sync upstream
 
@@ -20,17 +20,17 @@ jobs:
           ref: main
           fetch-depth: 0
 
-      - name: Merge upstream/develop
+      - name: Merge upstream/v2
         id: merge
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git remote add upstream https://github.com/NginxProxyManager/nginx-proxy-manager.git
-          git fetch -q upstream develop
-          if git merge-base --is-ancestor upstream/develop HEAD; then
+          git fetch -q upstream v2
+          if git merge-base --is-ancestor upstream/v2 HEAD; then
             echo "result=uptodate" >> "$GITHUB_OUTPUT"; exit 0
           fi
-          if git merge --no-edit -m "Merge upstream/develop" upstream/develop; then
+          if git merge --no-edit -m "Merge upstream/v2" upstream/v2; then
             echo "result=merged" >> "$GITHUB_OUTPUT"
           else
             git merge --abort
@@ -56,5 +56,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh issue create --title "Upstream sync needs a manual merge" \
-            --body "Merging upstream/develop into main conflicts. Merge it by hand: \`git fetch upstream && git merge upstream/develop\`. This issue was opened by the Sync upstream workflow ($(date -u +%F))." \
+            --body "Merging upstream/v2 into main conflicts. Merge it by hand: \`git fetch upstream && git merge upstream/v2\`. This issue was opened by the Sync upstream workflow ($(date -u +%F))." \
             || true
