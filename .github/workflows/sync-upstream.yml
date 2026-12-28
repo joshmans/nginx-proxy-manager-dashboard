@@ -1,4 +1,4 @@
-# Fork only: keeps main in step with upstream's v2 branch.
+# Fork only: keeps this branch (v2) in step with upstream's v2 branch.
 # Merges when it is clean, opens an issue when it is not. Never rewrites history.
 name: Sync upstream
 
@@ -17,7 +17,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: v2
           fetch-depth: 0
 
       - name: Merge upstream/v2
@@ -48,7 +48,7 @@ jobs:
 
       - name: Push the merge
         if: steps.merge.outputs.result == 'merged'
-        run: git push origin main
+        run: git push origin v2
 
       - name: Report a conflict
         if: steps.merge.outputs.result == 'conflict'
@@ -56,5 +56,5 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh issue create --title "Upstream sync needs a manual merge" \
-            --body "Merging upstream/v2 into main conflicts. Merge it by hand: \`git fetch upstream && git merge upstream/v2\`. This issue was opened by the Sync upstream workflow ($(date -u +%F))." \
+            --body "Merging upstream/v2 into this fork's v2 conflicts. Merge it by hand: \`git fetch upstream && git merge upstream/v2\`. This issue was opened by the Sync upstream workflow ($(date -u +%F))." \
             || true
