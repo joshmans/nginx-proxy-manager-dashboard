@@ -74,7 +74,7 @@ for example `2.17.1-dash-20261209`: the NPM version it is built on, then the day
 **Staying in step with upstream:** a weekly workflow merges upstream's `v2` into this fork's `v2` when it
 merges cleanly and the tests pass, and opens an issue when it doesn't. I rebase or merge by hand when
 that happens, and I release a new image after each upstream release. Nothing here is rewritten under you:
-this fork's `v2` only moves forward.
+This fork's `v2` only moves forward.
 
 ### Moving from the old image name
 
